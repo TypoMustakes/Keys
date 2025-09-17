@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace App.UI.Models;
+namespace App.UI.ViewModels;
 
 public class PasswordStoreShortcut : INotifyPropertyChanged
 {

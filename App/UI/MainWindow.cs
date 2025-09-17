@@ -1,5 +1,5 @@
 using Adw;
-using App.UI.Models;
+using App.UI.ViewModels;
 
 namespace App.UI;  
   

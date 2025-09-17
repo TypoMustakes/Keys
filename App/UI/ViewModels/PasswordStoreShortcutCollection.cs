@@ -1,4 +1,4 @@
-namespace App.UI.Models;
+namespace App.UI.ViewModels;
 
 using Adw;
 using Gtk;
