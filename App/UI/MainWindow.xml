@@ -22,7 +22,7 @@
               bind-flags="sync-create|bidirectional"/>  
         <property name="sidebar">  
           <object class="AdwNavigationPage">  
-            <property name="title" translatable="yes" context="label" comments="Noun. Marks a list of password collections.">Password stores</property>  
+            <property name="title" translatable="yes" context="label" comments="Noun. Marks a list of password collections.">Stores</property>  
             <property name="child">  
               <object class="AdwToolbarView">  
                 <child type="top">  
@@ -54,7 +54,7 @@
         </property>  
         <property name="content">  
           <object class="AdwNavigationPage">  
-            <property name="title" translatable="yes">Content</property>  
+            <property name="title" translatable="yes" context="label" comments="Noun, plural. Indicates the location of the actual decryptable passwords">Passwords</property>  
             <property name="child">  
               <object class="AdwToolbarView">  
                 <child type="top">  
