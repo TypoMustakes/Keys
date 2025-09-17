@@ -61,7 +61,6 @@ public class MainWindow
         shortcuts.Add(new PasswordStoreShortcut(displayName:"Default", path:Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)+"/.password_store"));  
     }  
       
-    // Example of reactive property updates  
     public void UpdateShortcutName(PasswordStoreShortcut shortcut, string newName)  
     {  
         shortcut.DisplayName = newName; // This will automatically update the UI row  
