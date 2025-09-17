@@ -26,24 +26,23 @@
             <property name="child">  
               <object class="AdwToolbarView">  
                 <child type="top">  
-                  <object class="AdwHeaderBar" />  
+                  <object class="AdwHeaderBar">  
+                    <child type="start">
+                      <object class="GtkButton" id="add_shortcut_button">
+                        <property name="icon-name">list-add-symbolic</property>
+                        <property name="valign">center</property>
+                        <style>
+                          <class name="flat" />
+                        </style>
+                      </object>
+                    </child>
+                  </object>
                 </child>  
                 <property name="content">  
                   <object class="AdwPreferencesPage">  
                     <child>  
                       <object class="AdwPreferencesGroup" id="shortcuts_group">  
                         <!-- Dynamic rows will be added here via model binding -->  
-                      </object>  
-                    </child>  
-
-                    <child>  
-                      <object class="AdwPreferencesGroup">  
-                        <child>  
-                          <object class="AdwButtonRow" id="add_shortcut_button">  
-                            <property name="start-icon-name">list-add-symbolic</property>
-                            <property name="title" translatable="yes" context="button" comments="Verb. This button allows the user to add additional password collections.">Add</property>  
-                          </object>  
-                        </child>  
                       </object>  
                     </child>  
                   </object>  
