@@ -1,6 +1,7 @@
 namespace App.UI.Models;
 
 using Adw;
+using Gtk;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 
@@ -57,30 +58,37 @@ public class PasswordStoreShortcutCollection : ObservableCollection<PasswordStor
         var row = new ActionRow();  
         UpdateRowFromItem(shortcut, ref row);  
           
-        row.SetActivatable(true);  
+        row.SetActivatable(true);
         row.OnActivated += (sender, args) => {  
             Console.WriteLine($"[DEBUG] Opening: {shortcut.Path}");  
         };  
           
         return row;  
-    }  
-  
-    private void UpdateRowFromItem(PasswordStoreShortcut shortcut, ref ActionRow row)  
-    {  
-        row.SetTitle(shortcut.DisplayName);  
-        row.SetSubtitle(shortcut.Path);  
+    }
+
+    private void UpdateRowFromItem(PasswordStoreShortcut shortcut, ref ActionRow row)
+    {
+        row.SetTitle(shortcut.DisplayName);
+        row.SetSubtitle(shortcut.Path);
 
         //Update icon
-        var existingIcon = row.GetFirstChild() as Gtk.Image;  
-        if (existingIcon == null)  
-        {  
-            var icon = new Gtk.Image();  
-            icon.SetFromIconName(shortcut.IconName);  
-            row.AddPrefix(icon);  
-        }  
-        else  
-        {  
-            existingIcon.SetFromIconName(shortcut.IconName);  
-        }  
+        var existingIcon = row.GetFirstChild() as Gtk.Image;
+        if (existingIcon == null)
+        {
+            var icon = new Gtk.Image();
+            icon.SetFromIconName(shortcut.IconName);
+            row.AddPrefix(icon);
+        }
+        else
+        {
+            existingIcon.SetFromIconName(shortcut.IconName);
+        }
+
+        // Edit button
+        var edit = new Button();
+        edit.AddCssClass("flat");
+        edit.SetValign(Align.Center);
+        edit.IconName = "document-edit-symbolic";
+        row.AddSuffix(edit);
     }  
 }
