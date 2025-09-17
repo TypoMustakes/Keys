@@ -52,31 +52,67 @@
             </property>  
           </object>  
         </property>  
-        <property name="content">  
-          <object class="AdwNavigationPage">  
-            <property name="title" translatable="yes" context="label" comments="Noun, plural. Indicates the location of the actual decryptable passwords">Passwords</property>  
-            <property name="child">  
+        <property name="content">    
+          <object class="AdwNavigationPage">    
+            <property name="title" translatable="yes" context="label" comments="Noun, plural. Indicates the location of the actual decryptable passwords">Passwords</property>    
+            <property name="child">    
               <object class="AdwToolbarView">  
                 <child type="top">  
-                  <object class="AdwHeaderBar">  
-                    <child type="start">    
-                      <object class="GtkToggleButton" id="show_sidebar_button">    
-                        <property name="icon-name">sidebar-show-symbolic</property>    
-                        <property name="active">True</property>    
-                        <property name="visible">False</property>  
-                      </object>    
-                    </child>  
-                  </object>  
+                  <object class="AdwHeaderBar">    
+                    <child type="start">        
+                      <object class="GtkBox">  
+                        <property name="orientation">horizontal</property>  
+                        <property name="spacing">6</property>  
+                        <child>  
+                          <object class="GtkToggleButton" id="search_button">  
+                            <property name="icon-name">system-search-symbolic</property>  
+                            <!--<signal name="notify::active" handler="search_button_toggled_cb"/>  -->
+                          </object>  
+                        </child>  
+                        <child>  
+                          <object class="GtkToggleButton" id="show_sidebar_button">        
+                            <property name="icon-name">sidebar-show-symbolic</property>        
+                            <property name="active">True</property>        
+                            <property name="visible">False</property>      
+                          </object>  
+                        </child>  
+                      </object>  
+                    </child>      
+                  </object>    
                 </child>  
                 <property name="content">  
-                  <object class="GtkLabel">  
-                    <property name="label">Hello world</property>  
+                  <object class="AdwPreferencesPage">  
+                    <child>  
+                      <object class="AdwPreferencesGroup">  
+                        <property name="title">Default</property>
+                        <property name="description">/home/typo/.password-store</property>
+                        <property name="header-suffix">
+                          <object class="GtkButton">
+                            <property name="icon-name">list-add-symbolic</property>
+                            <property name="valign">center</property>
+                            <style>
+                              <class name="flat" />
+                            </style>
+                          </object>
+                        </property>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title">Sample password</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title">Sample password 2</property>
+                          </object>
+                        </child>
+                      </object>  
+                    </child>  
                   </object>  
                 </property>  
               </object>  
-            </property>  
-          </object>  
-        </property>  
+            </property>    
+          </object>    
+        </property>
       </object>  
     </property>  
   </object>  
