@@ -39,14 +39,9 @@
                     <child>  
                       <object class="AdwPreferencesGroup">  
                         <child>  
-                          <object class="AdwActionRow" id="add_shortcut_button">  
+                          <object class="AdwButtonRow" id="add_shortcut_button">  
+                            <property name="start-icon-name">list-add-symbolic</property>
                             <property name="title" translatable="yes" context="button" comments="Verb. This button allows the user to add additional password collections.">Add</property>  
-                            <property name="activatable">True</property>  
-                            <child type="suffix">  
-                              <object class="GtkImage">  
-                                <property name="icon-name">list-add-symbolic</property>  
-                              </object>  
-                            </child>  
                           </object>  
                         </child>  
                       </object>  
