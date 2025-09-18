@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<interface>  
+  <object class="AdwWindow" id="add_shortcut_window">  
+    <property name="width-request">350</property>  
+    <property name="height-request">300</property>  
+    <property name="default-width">500</property>  
+    <property name="default-height">600</property>  
+    <child>  
+      <object class="AdwBreakpoint">  
+        <condition>max-width: 500sp</condition>  
+      </object>  
+    </child>  
+    <property name="content">
+      <object class="AdwToolbarView">  
+        <child type="top">  
+          <object class="AdwHeaderBar">  
+          </object>
+        </child>  
+        <property name="content">  
+          <object class="AdwPreferencesPage">  
+            <child>  
+              <object class="AdwPreferencesGroup" id="shortcuts_group">  
+                <property name="title" translatable="yes" context="label" comments="Verb. Marks a preferences page where the user can add new password stores. Store as in storage">Add New Store</property>
+                <child>
+                  <object class="AdwEntryRow">
+                    <property name="title" translatable="yes" context="Input field placeholder" comments="Noun. Tells the user that the display name of the new password store is to be supplied here">Name</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow">
+                    <property name="title">Icon</property>
+                    <child>
+                      <object class="GtkButton" id="icon_picker_button">
+                        <property name="valign">center</property>
+                        <child>
+                          <object class="AdwButtonContent">
+                            <property name="icon-name">emoji-symbols-symbolic</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow">
+                    <property name="title" translatable="yes" context="Label" comments="Noun. Marks a button that allows the user to pick a folder where the new store will be.">Location</property>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <property name="spacing">6</property>
+                        <child>
+                          <object class="GtkButton" id="folder_browse_button">
+                            <property name="valign">center</property>
+                            <child>
+                              <object class="AdwButtonContent">
+                                <property name="icon-name">document-open-symbolic</property>
+                                <property name="label">Browse</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="clear_selected_folder_button">
+                            <property name="valign">center</property>
+                            <property name="sensitive">0</property>
+                            <style>
+                              <class name="flat" />
+                            </style>
+                            <child>
+                              <object class="AdwButtonContent">
+                                <property name="icon-name">user-trash-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>  
+            </child>  
+          </object>  
+        </property>  
+      </object>  
+    </property>
+  </object>  
+</interface>

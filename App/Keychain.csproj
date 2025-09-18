@@ -14,6 +14,7 @@
 
   <ItemGroup>
 	  <EmbeddedResource Include="UI/MainWindow/MainWindow.xml" />
+    <EmbeddedResource Include="UI/AddShortcutWindow/AddShortcutWindow.xml" />
   </ItemGroup>
 
 </Project>
