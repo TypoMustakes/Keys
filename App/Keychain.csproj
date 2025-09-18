@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="UI/MainWindow.xml" />
+	  <EmbeddedResource Include="UI/MainWindow/MainWindow.xml" />
   </ItemGroup>
 
 </Project>
