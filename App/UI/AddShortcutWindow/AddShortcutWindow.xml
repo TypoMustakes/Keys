@@ -62,6 +62,7 @@
                             <property name="valign">center</property>
                             <child>
                               <object class="AdwButtonContent">
+                                <property name="can-shrink">True</property>
                                 <property name="icon-name">document-open-symbolic</property>
                                 <property name="label">Browse</property>
                               </object>
