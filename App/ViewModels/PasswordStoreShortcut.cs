@@ -5,15 +5,8 @@ namespace Keychain.ViewModels;
 
 public class PasswordStoreShortcut : INotifyPropertyChanged
 {
-    private IPasswordService passwordService;
+    private IPasswordStoreService passwordService;
     public event PropertyChangedEventHandler? PropertyChanged;
-
-    private string displayName;
-    private bool displayNameSet = false;
-    private string? iconName;
-    private string path;
-    public bool DisplayNameSet { get => displayNameSet; }
-
 
     public string DisplayName
     {

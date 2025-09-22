@@ -1,5 +1,5 @@
 using Adw;
-using Keychain.UI.ViewModels;
+using Keychain.ViewModels;
 
 namespace Keychain.UI;
 
