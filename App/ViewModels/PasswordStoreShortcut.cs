@@ -1,9 +1,11 @@
 using System.ComponentModel;
+using Logic;
 
-namespace Keychain.UI.ViewModels;
+namespace Keychain.ViewModels;
 
 public class PasswordStoreShortcut : INotifyPropertyChanged
 {
+    private IPasswordService passwordService;
     public event PropertyChangedEventHandler? PropertyChanged;
 
     private string displayName;
@@ -11,6 +13,7 @@ public class PasswordStoreShortcut : INotifyPropertyChanged
     private string? iconName;
     private string path;
     public bool DisplayNameSet { get => displayNameSet; }
+
 
     public string DisplayName
     {

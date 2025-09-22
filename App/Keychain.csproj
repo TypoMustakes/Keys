@@ -17,4 +17,8 @@
     <EmbeddedResource Include="UI/AddShortcutWindow/AddShortcutWindow.xml" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../Logic/Logic.csproj" />
+  </ItemGroup>
+
 </Project>

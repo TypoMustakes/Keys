@@ -1,4 +1,4 @@
-namespace Keychain.UI.ViewModels;
+namespace Keychain.ViewModels;
 
 using Adw;
 using Gtk;
