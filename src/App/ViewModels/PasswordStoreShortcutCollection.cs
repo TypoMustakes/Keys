@@ -77,19 +77,6 @@ public class PasswordStoreShortcutCollection : ObservableCollection<PasswordStor
         row.SetTitle(shortcut.DisplayName);
         row.SetSubtitle(shortcut.Path);
 
-        //Update icon
-        var existingIcon = row.GetFirstChild() as Gtk.Image;
-        if (existingIcon == null)
-        {
-            var icon = new Gtk.Image();
-            icon.SetFromIconName(shortcut.IconName);
-            row.AddPrefix(icon);
-        }
-        else
-        {
-            existingIcon.SetFromIconName(shortcut.IconName);
-        }
-
         // Edit button
         var edit = new Button();
         edit.AddCssClass("flat");
@@ -98,9 +85,9 @@ public class PasswordStoreShortcutCollection : ObservableCollection<PasswordStor
         row.AddSuffix(edit);
     }  
 
-    public void Add(string path, string? displayName = null, string? iconName = null)
+    public void Add(string path, string? displayName = null)
     {
-        PasswordStoreViewModel item = new PasswordStoreViewModel(path, displayName, iconName);
+        PasswordStoreViewModel item = new PasswordStoreViewModel(path, displayName);
         Add(item);
         _passwordStoreService.Create(item.Model);
     }

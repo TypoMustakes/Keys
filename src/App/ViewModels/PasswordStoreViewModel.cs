@@ -13,11 +13,6 @@ public class PasswordStoreViewModel : INotifyPropertyChanged
         get => _model.DisplayName;
     }
 
-    public string? IconName
-    {
-        get => _model.IconName;
-    }
-
     public string Path
     {
         get => _model.Path;
@@ -30,13 +25,12 @@ public class PasswordStoreViewModel : INotifyPropertyChanged
         _model = item;
     }
 
-    public PasswordStoreViewModel(string path, string? displayName = "New Shortcut", string? iconName = "text-x-generic-symbolic")
+    public PasswordStoreViewModel(string path, string? displayName = "New Shortcut")
     {
         _model = new PasswordStore
         {
             DisplayName = displayName,
             Path = path,
-            IconName = iconName
         };
     }
 }

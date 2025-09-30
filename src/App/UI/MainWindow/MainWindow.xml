@@ -136,16 +136,12 @@
                             </child>  
                           </object>     
                         </property>     
-                        <child>  
+                        <!-- Dynamic rows will be added here via model binding -->
+                        <!-- <child>  
                           <object class="AdwActionRow">  
                             <property name="title">Sample password</property>  
                           </object>  
-                        </child>  
-                        <child>  
-                          <object class="AdwActionRow">  
-                            <property name="title">Sample password 2</property>  
-                          </object>  
-                        </child>  
+                        </child>   -->
                       </object>    
                     </child>    
                   </object>  

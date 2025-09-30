@@ -10,8 +10,6 @@ public class AddShortcutWindow
     private const string dialogId = "add_shortcut_dialog";
     private Gtk.Button? closeButton;
     private const string closeButtonId = "close_button";
-    private Gtk.Button? iconPickerButton;
-    private const string iconPickerButtonId = "icon_picker_button";
     private EntryRow? displayNameEntryRow;
     private const string displayNameEntryRowId = "display_name_entry_row";
     private ActionRow? folderActionRow;
@@ -43,13 +41,6 @@ public class AddShortcutWindow
                 throw new NullReferenceException(closeButtonId);
             }
             closeButton.OnClicked += Close;
-
-            iconPickerButton = builder.GetObject(iconPickerButtonId) as Gtk.Button;
-            if (iconPickerButton == null)
-            {
-                throw new NullReferenceException(iconPickerButtonId);
-            }
-            iconPickerButton.OnClicked += OpenIconPicker;
 
             displayNameEntryRow = builder.GetObject(displayNameEntryRowId) as EntryRow;
             if (displayNameEntryRow == null)
@@ -92,29 +83,17 @@ public class AddShortcutWindow
 
     private void CreateShortcut()
     {
-        if (displayNameEntryRow == null || browseButton == null || iconPickerButton == null)
+        if (displayNameEntryRow == null || browseButton == null)
             return;
 
         var displayName = displayNameEntryRow.GetText();
         var path = ((ButtonContent)browseButton.Child).Label;
-        var iconName = iconPickerButton.Label;
 
-        if (string.IsNullOrWhiteSpace(displayName) || path.Equals("Browse") || string.IsNullOrWhiteSpace(path) || string.IsNullOrWhiteSpace(iconName))
+        if (string.IsNullOrWhiteSpace(displayName) || path.Equals("Browse") || string.IsNullOrWhiteSpace(path))
             return;
 
-        shortcuts.Add(path, displayName, iconName);
+        shortcuts.Add(path, displayName);
         Dialog.Close();
-    }
-
-    private void OpenIconPicker(object sender, EventArgs e)
-    {
-        var chooser = new Gtk.EmojiChooser();
-        chooser.SetParent(iconPickerButton);
-        chooser.OnEmojiPicked += (s, e) =>
-        {
-            iconPickerButton.Label = e.Text;
-        };
-        chooser.Show();
     }
 
     private void Close(object sender, EventArgs e)

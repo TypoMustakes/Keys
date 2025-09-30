@@ -38,7 +38,7 @@
                     <property name="title" translatable="yes" context="Input field placeholder" comments="Noun. Tells the user that the display name of the new password store is to be supplied here">Name</property>
                   </object>
                 </child>
-                <child>
+                <!-- <child>
                   <object class="AdwActionRow">
                     <property name="title">Icon</property>
                     <child>
@@ -49,7 +49,7 @@
                       </object>
                     </child>
                   </object>
-                </child>
+                </child> -->
                 <child>
                   <object class="AdwActionRow" id="folder_action_row">
                     <property name="title" translatable="yes" context="Label" comments="Noun. Marks a button that allows the user to pick a folder where the new store will be.">Location</property>
