@@ -1,59 +1,109 @@
 using Adw;
+using Keychain.ViewModels;
 
 namespace Keychain.UI;
 
 public class AddShortcutWindow
 {
+    private readonly PasswordStoreShortcutCollection shortcuts;
     public Dialog Dialog { get; }
+    private const string dialogId = "add_shortcut_dialog";
     private Gtk.Button? closeButton;
+    private const string closeButtonId = "close_button";
     private Gtk.Button? iconPickerButton;
+    private const string iconPickerButtonId = "icon_picker_button";
+    private EntryRow? displayNameEntryRow;
+    private const string displayNameEntryRowId = "display_name_entry_row";
+    private ActionRow? folderActionRow;
+    private const string folderActionRowId = "folder_action_row";
     private Gtk.Button? browseButton;
+    private const string browseButtonId = "folder_browse_button";
     private Gtk.Button? clearSelectedFolderButton;
+    private const string clearSelectedFolderButtonId = "clear_selected_folder_button";
     private Gtk.Button? saveButton;
+    private const string saveButtonId = "save_button";
 
-    public AddShortcutWindow()
+    public AddShortcutWindow(PasswordStoreShortcutCollection shortcuts)
     {
+        this.shortcuts = shortcuts;
         var builder = new Gtk.Builder("Keychain.UI.AddShortcutWindow.AddShortcutWindow.xml");
 
-        Dialog = builder.GetObject("add_shortcut_dialog") as Dialog;
+        Dialog = builder.GetObject(dialogId) as Dialog;
         if (Dialog == null)
         {
-            throw new Exception("Failed to load embedded resource AddShortcutWindow.xml");
+            throw new NullReferenceException("Failed to load embedded resource AddShortcutWindow.xml");
         }
 
-        closeButton = builder.GetObject("close_button") as Gtk.Button;
-        if (closeButton == null)
+        try
         {
-            throw new Exception("Failed to load UI element with ID: close_button");
-        }
-        closeButton.OnClicked += Close;
 
-        iconPickerButton = builder.GetObject("icon_picker_button") as Gtk.Button;
-        if (iconPickerButton == null)
-        {
-            throw new Exception("Failed to load UI element with ID: icon_picker_button");
-        }
-        iconPickerButton.OnClicked += OpenIconPicker;
+            closeButton = builder.GetObject(closeButtonId) as Gtk.Button;
+            if (closeButton == null)
+            {
+                throw new NullReferenceException(closeButtonId);
+            }
+            closeButton.OnClicked += Close;
 
-        clearSelectedFolderButton = builder.GetObject("clear_selected_folder_button") as Gtk.Button;
-        if (clearSelectedFolderButton == null)
-        {
-            throw new Exception("Failed to load UI element with ID: icon_picker_button");
-        }
-        clearSelectedFolderButton.OnClicked += ClearSelectedFolder;
+            iconPickerButton = builder.GetObject(iconPickerButtonId) as Gtk.Button;
+            if (iconPickerButton == null)
+            {
+                throw new NullReferenceException(iconPickerButtonId);
+            }
+            iconPickerButton.OnClicked += OpenIconPicker;
 
-        browseButton = builder.GetObject("folder_browse_button") as Gtk.Button;
-        if (browseButton == null)
-        {
-            throw new Exception("Failed to load UI element with ID: folder_browse_button");
-        }
-        browseButton.OnClicked += BrowseFolder;
+            displayNameEntryRow = builder.GetObject(displayNameEntryRowId) as EntryRow;
+            if (displayNameEntryRow == null)
+            {
+                throw new NullReferenceException(displayNameEntryRowId);
+            }
+    
+            folderActionRow = builder.GetObject(folderActionRowId) as ActionRow;
+            if (folderActionRow == null)
+            {
+                throw new NullReferenceException(folderActionRowId);
+            }
 
-        saveButton = builder.GetObject("save_button") as Gtk.Button;
-        if (saveButton == null)
-        {
-            throw new Exception("Failed to load UI element with ID: save_button");
+            clearSelectedFolderButton = builder.GetObject(clearSelectedFolderButtonId) as Gtk.Button;
+            if (clearSelectedFolderButton == null)
+            {
+                throw new NullReferenceException(clearSelectedFolderButtonId);
+            }
+            clearSelectedFolderButton.OnClicked += ClearSelectedFolder;
+
+            browseButton = builder.GetObject(browseButtonId) as Gtk.Button;
+            if (browseButton == null)
+            {
+                throw new NullReferenceException(browseButtonId);
+            }
+            browseButton.OnClicked += BrowseFolder;
+
+            saveButton = builder.GetObject(saveButtonId) as Gtk.Button;
+            if (saveButton == null)
+            {
+                throw new NullReferenceException(saveButtonId);
+            }
+            saveButton.OnClicked += (sender, e) => CreateShortcut();
         }
+        catch (NullReferenceException e)
+        {
+            throw new Exception($"Failed to load UI element: {e.Message}");
+        }
+    }
+
+    private void CreateShortcut()
+    {
+        if (displayNameEntryRow == null || browseButton == null || iconPickerButton == null)
+            return;
+
+        var displayName = displayNameEntryRow.GetText();
+        var path = ((ButtonContent)browseButton.Child).Label;
+        var iconName = iconPickerButton.Label;
+
+        if (string.IsNullOrWhiteSpace(displayName) || path.Equals("Browse") || string.IsNullOrWhiteSpace(path) || string.IsNullOrWhiteSpace(iconName))
+            return;
+
+        shortcuts.Add(path, displayName, iconName);
+        Dialog.Close();
     }
 
     private void OpenIconPicker(object sender, EventArgs e)

@@ -23,8 +23,20 @@ public class PasswordStoreViewModel : INotifyPropertyChanged
         get => _model.Path;
     }
 
+    public PasswordStore Model { get => _model; }
+
     public PasswordStoreViewModel(PasswordStore item)
     {
         _model = item;
+    }
+
+    public PasswordStoreViewModel(string path, string? displayName = "New Shortcut", string? iconName = "text-x-generic-symbolic")
+    {
+        _model = new PasswordStore
+        {
+            DisplayName = displayName,
+            Path = path,
+            IconName = iconName
+        };
     }
 }

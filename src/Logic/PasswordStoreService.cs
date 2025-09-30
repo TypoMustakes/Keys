@@ -7,6 +7,11 @@ public class PasswordStoreService : IPasswordStoreService
 {
     private readonly IRepository repository;
 
+    public PasswordStoreService(IRepository repository)
+    {
+        this.repository = repository;
+    }
+
     public void Create(PasswordStore item)
     {
         repository.Create(item);
