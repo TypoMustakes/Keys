@@ -8,10 +8,10 @@ using System.Collections.Specialized;
 
 public class PasswordStoreShortcutCollection : ObservableCollection<PasswordStoreViewModel>
 {
-    private IPasswordStoreService _passwordStoreService;
+    private readonly IPasswordStoreService _passwordStoreService;
 
     private readonly PreferencesGroup shortcutsGroup;
-    private readonly Dictionary<PasswordStoreViewModel, ActionRow> itemToRowMap = new();
+    private Dictionary<PasswordStoreViewModel, ActionRow> itemToRowMap = new();
 
     public PasswordStoreShortcutCollection(PreferencesGroup shortcutsGroup, IPasswordStoreService passwordStoreService)
         : base()
@@ -19,6 +19,12 @@ public class PasswordStoreShortcutCollection : ObservableCollection<PasswordStor
         this.shortcutsGroup = shortcutsGroup;
         _passwordStoreService = passwordStoreService;
         CollectionChanged += OnCollectionChanged;
+
+        // Initialize from existing stores
+        foreach (var store in _passwordStoreService.GetAll())
+        {
+            Add(new PasswordStoreViewModel(store));
+        }
     }
 
     private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
