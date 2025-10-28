@@ -6,6 +6,7 @@ namespace Keychain.UI;
 
 public partial class MainWindow
 {
+    private const string DEFAULT_SHORTCUT_NAME = "Keychain";
     private readonly IPasswordStoreService passwordStoreService;
 
     private PreferencesGroup shortcutsGroup;
@@ -21,7 +22,7 @@ public partial class MainWindow
 
     private void LoadDefaultShortcuts()
     {
-        shortcuts.Add(new PasswordStoreViewModel(displayName: "Default", path: Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + "/.password_store"));
+        shortcuts.Add(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + "/.password_store", DEFAULT_SHORTCUT_NAME);
     }
 
     // private void UpdateShortcutName(PasswordStoreViewModel shortcut, string newName)
