@@ -5,7 +5,7 @@ namespace Keychain.UI;
 
 public class AddShortcutWindow
 {
-    private readonly PasswordStoreShortcutCollection shortcuts;
+    private readonly BookmarkCollection shortcuts;
     public Dialog Dialog { get; }
     private const string dialogId = "add_shortcut_dialog";
     private Gtk.Button? closeButton;
@@ -21,7 +21,7 @@ public class AddShortcutWindow
     private Gtk.Button? saveButton;
     private const string saveButtonId = "save_button";
 
-    public AddShortcutWindow(PasswordStoreShortcutCollection shortcuts)
+    public AddShortcutWindow(BookmarkCollection shortcuts)
     {
         this.shortcuts = shortcuts;
         var builder = new Gtk.Builder("Keychain.UI.AddShortcutWindow.AddShortcutWindow.xml");

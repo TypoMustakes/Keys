@@ -10,7 +10,7 @@ public partial class MainWindow
     private readonly IPasswordStoreService passwordStoreService;
 
     private PreferencesGroup shortcutsGroup;
-    private PasswordStoreShortcutCollection shortcuts;
+    private BookmarkCollection shortcuts;
     private const string shortcutsGroupId = "shortcuts_group";
     private const string addShortcutButtonId = "add_shortcut_button";
 

@@ -3,7 +3,7 @@ using Models;
 
 namespace Repository;
 
-public interface IRepository
+public interface IBookmarksRepository
 {
     List<PasswordStore> GetAll();
     void Create(PasswordStore item);

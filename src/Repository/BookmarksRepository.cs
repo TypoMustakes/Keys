@@ -3,7 +3,7 @@ using Models;
 
 namespace Repository;
 
-public class JsonRepository : IRepository, IDisposable
+public class BookmarksRepository : IBookmarksRepository, IDisposable
 {
     private const string _appName = "Keychain";
     private const string fileName = "password_stores.json";
@@ -13,7 +13,7 @@ public class JsonRepository : IRepository, IDisposable
     private List<PasswordStore> _cache;
     private bool _cacheAhead;
 
-    public JsonRepository()
+    public BookmarksRepository()
     {
         string? xdgDataHome = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
         string dataHome;

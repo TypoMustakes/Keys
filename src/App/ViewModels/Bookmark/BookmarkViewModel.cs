@@ -3,7 +3,7 @@ using Models;
 
 namespace Keychain.ViewModels;
 
-public class PasswordStoreViewModel : INotifyPropertyChanged
+public class BookmarkViewModel : INotifyPropertyChanged
 {
     private PasswordStore _model;
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -20,12 +20,12 @@ public class PasswordStoreViewModel : INotifyPropertyChanged
 
     public PasswordStore Model { get => _model; }
 
-    public PasswordStoreViewModel(PasswordStore item)
+    public BookmarkViewModel(PasswordStore item)
     {
         _model = item;
     }
 
-    public PasswordStoreViewModel(string path, string? displayName = "New Shortcut")
+    public BookmarkViewModel(string path, string? displayName = "New Shortcut")
     {
         _model = new PasswordStore
         {
