@@ -7,7 +7,7 @@ namespace Keychain.UI;
 public partial class MainWindow
 {
     private const string DEFAULT_SHORTCUT_NAME = "Keychain";
-    private readonly IPasswordStoreService passwordStoreService;
+    private readonly ICollectionsService passwordStoreService;
 
     private PreferencesGroup shortcutsGroup;
     private BookmarkCollection shortcuts;

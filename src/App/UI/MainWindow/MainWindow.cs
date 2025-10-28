@@ -19,7 +19,7 @@ public partial class MainWindow
     private const string searchEntryId = "search_entry";
     private const string passwordListId = "password_list";
 
-    public MainWindow(IPasswordStoreService passwordStoreService)
+    public MainWindow(ICollectionsService passwordStoreService)
     {
         this.passwordStoreService = passwordStoreService;
 

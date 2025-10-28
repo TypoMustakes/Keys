@@ -8,11 +8,11 @@ namespace Keychain.ViewModels;
 
 public class PasswordList : ObservableCollection<PasswordViewModel>
 {
-    private readonly IPasswordStoreService _passwordService;
+    private readonly ICollectionsService _passwordService;
     private readonly PreferencesGroup list;
     private Dictionary<PasswordViewModel, ActionRow> itemToRowMap = new();
 
-    public PasswordList(PreferencesGroup list, IPasswordStoreService passwordService)
+    public PasswordList(PreferencesGroup list, ICollectionsService passwordService)
         : base()
     {
         this.list = list;

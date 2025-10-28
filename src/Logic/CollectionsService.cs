@@ -3,21 +3,25 @@ using Repository;
 
 namespace Logic;
 
-public class PasswordStoreService : IPasswordStoreService
+public class CollectionsService : ICollectionsService
 {
     private readonly IBookmarksRepository repository;
     private readonly ISecretService secretService;
 
-    public PasswordStoreService(IBookmarksRepository repository, ISecretService secretService)
+    public CollectionsService(IBookmarksRepository repository, ISecretService secretService)
     {
         this.repository = repository;
         this.secretService = secretService;
     }
 
-    public void Create(PasswordStore item)
+    public bool Create(PasswordStore item)
     {
-        secretService.CreateCollection(item.DisplayName ?? item.Path);
-        repository.Create(item);
+        if (secretService.CreateCollection(item.DisplayName ?? item.Path))
+        {
+            repository.Create(item);
+            return true;
+        }
+        return false;
     }
 
     public void Delete(uint ID)

@@ -15,7 +15,7 @@ class Program
         var application = Adw.Application.New("org.typomustakes.keychain", Gio.ApplicationFlags.FlagsNone);
         application.OnActivate += (sender, args) =>
         {
-            var passwordStoreService = provider.GetRequiredService<IPasswordStoreService>();
+            var passwordStoreService = provider.GetRequiredService<ICollectionsService>();
             var window =  new UI.MainWindow(passwordStoreService).Window;
             window.Application = (Adw.Application)sender;
             window.Show();
@@ -27,7 +27,7 @@ class Program
     private static ServiceProvider SetupServices()
     {
         var services = new ServiceCollection();
-        services.AddSingleton<IPasswordStoreService, PasswordStoreService>();
+        services.AddSingleton<ICollectionsService, CollectionsService>();
         services.AddSingleton<IBookmarksRepository, BookmarksRepository>();
         services.AddSingleton<ISecretService, SecretService>();
         return services.BuildServiceProvider();

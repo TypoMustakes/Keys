@@ -8,12 +8,12 @@ using System.Collections.Specialized;
 
 public class BookmarkCollection : ObservableCollection<BookmarkViewModel>
 {
-    private readonly IPasswordStoreService _passwordStoreService;
+    private readonly ICollectionsService _passwordStoreService;
 
     private readonly PreferencesGroup shortcutsGroup;
     private Dictionary<BookmarkViewModel, ActionRow> itemToRowMap = new();
 
-    public BookmarkCollection(PreferencesGroup shortcutsGroup, IPasswordStoreService passwordStoreService)
+    public BookmarkCollection(PreferencesGroup shortcutsGroup, ICollectionsService passwordStoreService)
         : base()
     {
         this.shortcutsGroup = shortcutsGroup;
@@ -94,7 +94,9 @@ public class BookmarkCollection : ObservableCollection<BookmarkViewModel>
     public void Add(string path, string? displayName = null)
     {
         BookmarkViewModel item = new BookmarkViewModel(path, displayName);
-        Add(item);
-        _passwordStoreService.Create(item.Model);
+        if (_passwordStoreService.Create(item.Model))
+        {
+            Add(item);
+        }
     }
 }
