@@ -22,9 +22,16 @@ public class SecretService : ISecretService
         return result;
     }
 
-    public void CreateCollection(string label)
+    public bool CreateCollection(string label)
     {
-        Secret.Collection.CreateSync(service, label, null, Secret.CollectionCreateFlags.None, null);
+        try
+        {
+            Secret.Collection.CreateSync(service, label, null, Secret.CollectionCreateFlags.None, null);
+            return true;
+        } catch (GLib.GException ex)
+        {
+            return false;
+        }
     }
 
     public void DeleteCollection(string label)
