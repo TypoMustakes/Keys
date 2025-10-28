@@ -29,6 +29,7 @@ class Program
         var services = new ServiceCollection();
         services.AddSingleton<IPasswordStoreService, PasswordStoreService>();
         services.AddSingleton<IRepository, JsonRepository>();
+        services.AddSingleton<ISecretService, SecretService>();
         return services.BuildServiceProvider();
     }
 }

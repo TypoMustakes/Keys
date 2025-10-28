@@ -11,4 +11,8 @@
     <ProjectReference Include="../Repository/Repository.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="GirCore.Secret-1" Version="0.7.0-preview.2" />
+  </ItemGroup>
+
 </Project>
