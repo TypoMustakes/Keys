@@ -18,7 +18,6 @@ public class SecretService : ISecretService
         {
             Secret.Collection collection = (Secret.Collection)GObject.Internal.InstanceWrapper.WrapHandle<Secret.Collection>(data, false);
             result.Add(collection);
-            Console.WriteLine($" - {collection.Label}");
         });
         return result;
     }
@@ -26,5 +25,10 @@ public class SecretService : ISecretService
     public void CreateCollection(string label)
     {
         Secret.Collection.CreateSync(service, label, null, Secret.CollectionCreateFlags.None, null);
+    }
+
+    public void DeleteCollection(string label)
+    {
+        GetCollections().FirstOrDefault(c => c.Label == label).DeleteSync(null);
     }
 }
