@@ -5,7 +5,7 @@ namespace Keychain.ViewModels;
 
 public class BookmarkViewModel : INotifyPropertyChanged
 {
-    private PasswordStore _model;
+    private Bookmark _model;
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public string? DisplayName
@@ -18,16 +18,16 @@ public class BookmarkViewModel : INotifyPropertyChanged
         get => _model.Path;
     }
 
-    public PasswordStore Model { get => _model; }
+    public Bookmark Model { get => _model; }
 
-    public BookmarkViewModel(PasswordStore item)
+    public BookmarkViewModel(Bookmark item)
     {
         _model = item;
     }
 
     public BookmarkViewModel(string path, string? displayName = "New Shortcut")
     {
-        _model = new PasswordStore
+        _model = new Bookmark
         {
             DisplayName = displayName,
             Path = path,

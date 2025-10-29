@@ -4,10 +4,10 @@ namespace Logic;
 
 public interface ICollectionsService
 {
-    IEnumerable<PasswordStore> GetAll();
-    PasswordStore Get(uint ID);
+    IEnumerable<Bookmark> GetAll();
+    Bookmark Get(uint ID);
     void Delete(uint ID);
-    void Delete(PasswordStore item);
-    bool Create(PasswordStore item);
-    void Edit(uint ID, PasswordStore newItem);
+    void Delete(Bookmark item);
+    bool Create(Bookmark item);
+    void Edit(uint ID, Bookmark newItem);
 }

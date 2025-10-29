@@ -5,7 +5,7 @@ namespace Repository;
 
 public interface IBookmarksRepository
 {
-    List<PasswordStore> GetAll();
-    void Create(PasswordStore item);
+    List<Bookmark> GetAll();
+    void Create(Bookmark item);
     void Delete(uint ID);
 }

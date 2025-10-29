@@ -1,6 +1,6 @@
 ﻿namespace Models;
 
-public class PasswordStore
+public class Bookmark
 {
     public uint ID { get; set; }
     public string Path { get; set; }

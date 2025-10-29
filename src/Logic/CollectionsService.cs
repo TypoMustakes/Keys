@@ -14,7 +14,7 @@ public class CollectionsService : ICollectionsService
         this.secretService = secretService;
     }
 
-    public bool Create(PasswordStore item)
+    public bool Create(Bookmark item)
     {
         if (secretService.CreateCollection(item.DisplayName ?? item.Path))
         {
@@ -30,26 +30,26 @@ public class CollectionsService : ICollectionsService
         repository.Delete(ID);
     }
 
-    public void Delete(PasswordStore item)
+    public void Delete(Bookmark item)
     {
         Delete(item.ID);
     }
 
-    public void Edit(uint ID, PasswordStore newItem)
+    public void Edit(uint ID, Bookmark newItem)
     {
         repository.Delete(ID);
         newItem.ID = ID;
         repository.Create(newItem);
     }
 
-    public PasswordStore Get(uint ID)
+    public Bookmark Get(uint ID)
     {
         return repository.GetAll().FirstOrDefault(i => i.ID == ID) ?? throw new Exception("Item not found");
     }
 
-    public IEnumerable<PasswordStore> GetAll()
+    public IEnumerable<Bookmark> GetAll()
     {
-        List<PasswordStore> jsonResults = repository.GetAll();
+        List<Bookmark> jsonResults = repository.GetAll();
 
         //Validate against actual secret collections
         var collections = secretService.GetCollections() ?? Enumerable.Empty<Secret.Collection>();
