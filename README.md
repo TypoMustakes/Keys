@@ -1,6 +1,7 @@
 <div align="center">
+<img src="assets/com.typomustakes.Keys.Devel.svg" alt="Keys logo" width="120" height="120"/>
 
-# Keychain
+# Keys
 
 ![.NET](https://img.shields.io/badge/-Built%20in%20.NET-black?style=for-the-badge&logo=dotnet&labelColor=%236D409D)
 ![GNOME](https://img.shields.io/badge/-Adwaita-black?style=for-the-badge&logo=gnome&logoColor=white&labelColor=%233584E4)

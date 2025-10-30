@@ -12,7 +12,7 @@ class Program
     {
         provider = SetupServices();
 
-        var application = Adw.Application.New("org.typomustakes.Keychain", Gio.ApplicationFlags.FlagsNone);
+        var application = Adw.Application.New("org.typomustakes.Keys", Gio.ApplicationFlags.FlagsNone);
         application.OnActivate += (sender, args) =>
         {
             var passwordStoreService = provider.GetRequiredService<ICollectionsService>();
