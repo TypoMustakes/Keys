@@ -24,7 +24,7 @@ public class AddShortcutWindow
     public AddShortcutWindow(BookmarkCollection shortcuts)
     {
         this.shortcuts = shortcuts;
-        var builder = new Gtk.Builder("Keychain.UI.AddShortcutWindow.AddShortcutWindow.xml");
+        var builder = new Gtk.Builder("Keys.UI.AddShortcutWindow.AddShortcutWindow.xml");
 
         Dialog = builder.GetObject(dialogId) as Dialog;
         if (Dialog == null)
