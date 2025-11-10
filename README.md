@@ -1,5 +1,5 @@
 <div align="center">
-<img src="assets/com.typomustakes.Keys.Devel.svg" alt="Keys logo" width="120" height="120"/>
+<img src="res/assets/com.typomustakes.Keys.Devel.svg" alt="Keys logo" width="120" height="120"/>
 
 # Keys
 
