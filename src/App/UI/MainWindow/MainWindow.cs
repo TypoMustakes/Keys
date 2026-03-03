@@ -49,7 +49,7 @@ public partial class MainWindow
     }
 
     private void BindUIElements()
-    { 
+    {
         var builder = new Gtk.Builder("Keys.UI.MainWindow.MainWindow.xml");
         Window = builder.GetObject(windowId) as Window;
         if (Window == null)
@@ -108,5 +108,10 @@ public partial class MainWindow
         {
             throw new Exception("Failed to load UI element with ID: " + e.Message);
         }
+    }
+
+    private void ShowAboutDialog()
+    {
+        
     }
 }
